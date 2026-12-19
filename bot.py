@@ -60,7 +60,7 @@ async def handle(request):
     return web.Response(text="Bot is running")
 
 
-def run_server():
+async def run_server():
     app = web.Application()
     app.add_routes([web.get('/', handle)])
     runner = web.AppRunner(app)
