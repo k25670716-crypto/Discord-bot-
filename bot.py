@@ -3,7 +3,7 @@ import os
 import discord
 from discord.ext import commands
 from google.genai import Client
-from aiohttp import web
+import aiohttp import web
 
 # కాన్ఫిగరేషన్
 intents = discord.Intents.default()
@@ -19,8 +19,6 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 client = Client(api_key=GEMINI_API_KEY)
 
 
-
-
 @bot.event
 async def on_ready():
     print(f'Logged in as {bot.user}')
@@ -31,7 +29,7 @@ async def afk(ctx):
     is_afk = True
     await ctx.send("AFK mode activated.")
 
-@bot.command(name="afk off")
+@bot.command(name="afk_off")
 async def afk_off(ctx):
     global is_afk
     is_afk = False
@@ -47,28 +45,34 @@ async def on_message(message):
         await message.channel.send("Sir busy ga unaru")
         return
 
-            response = await client.models.generate_content(
-            model='gemini-1.5-flash',
-            contents=message.content
-        )
-        await message.channel.send(response.text)
+    await bot.process_commands(message)
+    response = await client.models.generate_content(
+        model='gemini-1.5-flash',
+        contents=message.content
+    )
+    await message.channel.send(response.text)
 
 
 # Webhooks కోసం (Render ప్లాట్‌ఫారమ్ కోసం తప్పనిసరి)
 @bot.event
 async def handle(request):
-        return web.Response(text="Bot is running")
+    return web.Response(text="Bot is running")
 
-async def run_server():
+
+def run_server():
     app = web.Application()
     app.add_routes([web.get('/', handle)])
     runner = web.AppRunner(app)
     await runner.setup()
-    site = web.TCPSite(runner, '0.0.0.0', int(os.environ.get('PORT', 10000)))
+    site = web.TCPSite(runner, '0.0.0.0', int(os.environ.get("PORT", 10000)))
     await site.start()
+
 
 # Bot స్టార్ట్
 async def main():
     await run_server()
     async with bot:
         await bot.start(os.environ["DISCORD_TOKEN"])
+
+if __name__ == "__main__":
+    asyncio.run(main())
