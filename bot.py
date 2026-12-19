@@ -2,7 +2,7 @@ import asyncio
 import os
 import discord
 from discord.ext import commands
-from google import genai
+from google.genai import Client
 from aiohttp import web
 
 # కాన్ఫిగరేషన్
