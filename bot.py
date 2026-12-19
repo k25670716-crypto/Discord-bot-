@@ -4,7 +4,7 @@ import discord
 from discord.ext import commands
 from google.genai import Client
 import aiohttp 
-import web
+from aiohttp import web
 
 # కాన్ఫిగరేషన్
 intents = discord.Intents.default()
