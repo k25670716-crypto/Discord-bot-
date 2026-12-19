@@ -57,7 +57,7 @@ async def run_server():
     app.add_routes([web.get('/', handle)])
     runner = web.AppRunner(app)
     await runner.setup()
-    _site = web.TCPSite(runner, '0.0.0.0', int(os.environ.get('PORT', 8080)))
+    _site = web.TCPSite(runner, '0.0.0.0', int(os.environ.get('PORT', 10000)))
     await _site.start()
 
 # Bot స్టార్ట్
