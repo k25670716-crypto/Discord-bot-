@@ -42,7 +42,7 @@ async def on_message(message):
         return
 
     global is_afk
-    if is_afk and "@viper" in message.content.lower():
+    if is_afk and "@viper061140" in message.content.lower():
         await message.channel.send("Sir busy ga unaru")
         return
 
