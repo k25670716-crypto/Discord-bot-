@@ -17,7 +17,6 @@ is_afk = False
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 client = Client(api_key=GEMINI_API_KEY)
-model= client.models.get_model('gemini-1.5-flash')
 
 
 
@@ -49,6 +48,12 @@ async def on_message(message):
         return
 
     await bot.process_commands(message)
+            response = await client.models.generate_content(
+            model='gemini-1.5-flash',
+            contents=message.content
+        )
+        await message.channel.send(response.text)
+
 
 # Webhooks కోసం (Render ప్లాట్‌ఫారమ్ కోసం తప్పనిసరి)
 @bot.event
