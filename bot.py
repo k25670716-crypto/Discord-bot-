@@ -42,8 +42,8 @@ async def ask(ctx, *, question):
 
     response = await client.models.generate_content(model='gemini-1.5-flash', contents=question)
 
-   await ctx.send(response.text)
-async def on_message(message):
+      await ctx.send(response.text)
+     async def on_message(message):
     if message.author == bot.user:
         return
 
