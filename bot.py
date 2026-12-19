@@ -2,7 +2,7 @@ import asyncio
 import os
 import discord
 from discord.ext import commands
-import google.generativeai as genai
+from google import genai
 from aiohttp import web
 
 # కాన్ఫిగరేషన్
