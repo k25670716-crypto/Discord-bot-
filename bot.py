@@ -17,7 +17,8 @@ is_afk = False
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 client = Client(api_key=GEMINI_API_KEY)
-model = client.models.get(model_name='gemini-1.5-flash')
+model = client.models.get('gemini-1.5-flash')
+
 
 @bot.event
 async def on_ready():
