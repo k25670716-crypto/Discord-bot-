@@ -60,10 +60,9 @@ async def run_server():
 
 
 # Bot స్టార్ట్
-@bot.event
-async def on_startup():
-    # Render వెబ్హుక్ సర్వర్ మొదలుపెట్టు
-    import asyncio
-    asyncio.create_task(run_server())
+async def main():
+    async with bot:
+        await bot.start(os.environ["DISCORD_TOKEN"])
 
-bot.run(os.environ["DISCORD_TOKEN"])
+if __name__ == '__main__':
+    asyncio.run(main())
