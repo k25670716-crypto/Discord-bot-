@@ -1,3 +1,4 @@
+import os
 import discord
 from discord.ext import commands
 
@@ -29,5 +30,6 @@ async def on_message(message):
         await message.channel.send("Sir is busy")
 
     await bot.process_commands(message)
+    
 
-
+bot run(os.environ['DISCORD_TOKEN'])
