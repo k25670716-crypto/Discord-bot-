@@ -36,8 +36,17 @@ async def afk_off(ctx):
     global is_afk
     is_afk = False
     await ctx.send("AFK mode deactivated.")
-@bot .command() async def ask(ctx, *, question): response = await client.models.generate_conte nt(model='gemini-1.5-flash', contents=question) await ctx.send(response.text)
-@bot.event
+@bot.command()
+
+async def ask(ctx, *, question):
+
+response = await
+
+client.models.generate_content( model='gemini-1.5-flash',
+
+contents=question,
+
+await ctx.send(response.text)
 async def on_message(message):
     if message.author == bot.user:
         return
