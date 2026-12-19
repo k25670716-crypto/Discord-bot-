@@ -59,12 +59,14 @@ async def run_server():
     await web.run_app(app, host='0.0.0.0', port=port)
 
 
+
 # Bot స్టార్ట్
 async def main():
-asyncio.create_task(run_server())
+    asyncio.create_task(run_server())
 
-            async with bot:
+    async with bot:
         await bot.start(os.environ["DISCORD_TOKEN"])
 
 if __name__ == '__main__':
     asyncio.run(main())
+    
