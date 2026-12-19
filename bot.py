@@ -24,4 +24,4 @@ async def on_message(message):
         )
         await message.channel.send(response.text)
 
-bot.run('MTU4MzUzNjMyNzE1OTMyNDc1NQ.GMGpOU.eawKDiHrzjWUu7T5Ws-WGNRrvssQAGu6M59Zjw')
+bot.run('MTU4MzUzNjMyNzE1OTMyNDc1NQ.GHj8AH.rQFzChKlwxn3xnE-yQrJ05E2d91b8z_Vqw2I9U')
