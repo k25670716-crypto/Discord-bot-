@@ -16,7 +16,7 @@ is_afk = False
 # Gemini సెటప్
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
-genai.client(api_key=GEMINI_API_KEY)
+client = Client(api_key=GEMINI_API_KEY)
 model = client.models.get(model_name='gemini-1.5-flash')
 
 @bot.event
