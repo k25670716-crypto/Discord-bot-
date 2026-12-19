@@ -35,7 +35,7 @@ async def afk(ctx):
 async def afk_off(ctx):
     global is_afk
     is_afk = False
-    await ctx.send("AFK mode deactivated.")
+            await ctx.send("AFK mode deactivated.")
 @bot.command()
 
 async def ask(ctx, *, question):
