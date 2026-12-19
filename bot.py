@@ -52,7 +52,7 @@ async def on_message(message):
         
         response = await client.models.generate_content(
         model='gemini-1.5-flash',
-        contents=message.content
+        contents=message.clean_content
     )
     await message.channel.send(response.text)
 
