@@ -40,13 +40,13 @@ async def afk_off(ctx):
 
 async def ask(ctx, *, question):
 
-response = await
+    response = await
 
-client.models.generate_content( model='gemini-1.5-flash',
+   client.models.generate_content( model='gemini-1.5-flash',
 
-contents=question,
+   contents=question,
 
-await ctx.send(response.text)
+   await ctx.send(response.text)
 async def on_message(message):
     if message.author == bot.user:
         return
