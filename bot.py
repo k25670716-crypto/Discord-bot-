@@ -59,7 +59,7 @@ async def ask(ctx, *, question):
         model='gemini-1.5-flash',
         contents=message.clean_content
     )
-    await message.channel.send(response.text)
+        await message.channel.send(response.text)
 
 
 # Webhooks కోసం (Render ప్లాట్‌ఫారమ్ కోసం తప్పనిసరి)
