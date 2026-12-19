@@ -49,7 +49,7 @@ async def on_message(message):
     await bot.process_commands(message)
     if bot.user in message.mentions:
         
-    response = await client.models.generate_content(
+      response = await client.models.generate_content(
         model='gemini-1.5-flash',
         contents=message.content
     )
