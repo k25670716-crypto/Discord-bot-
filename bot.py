@@ -47,7 +47,6 @@ async def on_message(message):
         await message.channel.send("Sir busy ga unaru")
         return
 
-    await bot.process_commands(message)
             response = await client.models.generate_content(
             model='gemini-1.5-flash',
             contents=message.content
