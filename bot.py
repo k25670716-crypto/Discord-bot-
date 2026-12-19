@@ -63,7 +63,7 @@ async def run_server():
 async def main():
 asyncio.create_task(run_server())
 
-             async with bot:
+            async with bot:
         await bot.start(os.environ["DISCORD_TOKEN"])
 
 if __name__ == '__main__':
