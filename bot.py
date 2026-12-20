@@ -37,17 +37,17 @@ async def on_message(message):
         await message.channel.send("Sir busy ga unaru")
         return
 
-    if str(bot.user.id) in message.content:
-        print("Mention detected")
-        try:
-            response = await client.models.generate_content(
-                model='gemini-1.5-flash', contents=message.clean_content
-            )
-            await message.channel.send(
-                f'{message.author.mention} {response.text}'
-            )
-        except Exception as e:
-            print(f"Error calling Gemini: {e}")
+    @bot.command(name="ask")
+async def ask(ctx, *, question: str):
+    try:
+        response = await client.models.generate_content(
+            model='gemini-1.5-flash',
+            contents=question
+        )
+        await ctx.send(response.text)
+    except Exception as e:
+        await ctx.send(f"Error calling Gemini: {e}")
+        
 
     await bot.process_commands(message)
 
