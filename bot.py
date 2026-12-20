@@ -3,9 +3,11 @@ import asyncio
 import os
 import re
 import discord
+
 from discord.ext import commands
 from google.genai import Client
 from aiohttp import web
+
 
 # ==============================
 # CONFIGURATION
@@ -24,6 +26,7 @@ if not DISCORD_TOKEN:
 
 if not GEMINI_API_KEY:
     raise ValueError("GEMINI_API_KEY is missing!")
+
 
 # ==============================
 # DISCORD SETUP
@@ -47,6 +50,18 @@ OWNER_USERNAME = "viper061140"
 
 CREATOR_NAME = "Hanuma Chaitanya Yadav"
 
+
+# ==============================
+# OWNER VERIFICATION
+# ==============================
+
+def is_owner(user):
+
+    return (
+        user.name.lower() == OWNER_USERNAME.lower()
+    )
+
+
 # ==============================
 # CREATOR QUESTIONS
 # ==============================
@@ -67,6 +82,7 @@ CREATOR_QUESTIONS = [
     "who built hanu bot"
 ]
 
+
 def is_creator_question(question):
 
     text = question.lower().strip()
@@ -75,6 +91,7 @@ def is_creator_question(question):
         phrase in text
         for phrase in CREATOR_QUESTIONS
     )
+
 
 # ==============================
 # BOT READY
@@ -89,6 +106,7 @@ async def on_ready():
     print(f"Creator: {CREATOR_NAME}")
     print("Gemini AI connected!")
     print("--------------------------------")
+
 
 # ==============================
 # MESSAGE HANDLER
@@ -106,44 +124,66 @@ async def on_message(message):
 
     print(f"MESSAGE RECEIVED: {content}")
 
-    # Check if owner is mentioned during AFK
-    if is_afk:
+    # ==============================
+    # CHECK BOT MENTION
+    # ==============================
 
-        owner_mentioned = any(
-            member.name.lower() == OWNER_USERNAME.lower()
-            for member in message.mentions
-        )
+    if bot.user not in message.mentions:
 
-        if owner_mentioned:
+        # Owner AFK notification
+        if is_afk:
 
-            await message.channel.send(
-                "Sir busy ga unaru 😴 Please wait!"
+            owner_mentioned = any(
+                member.name.lower() == OWNER_USERNAME.lower()
+                for member in message.mentions
             )
 
-            return
+            if owner_mentioned:
 
-    # Check whether Hanu Bot was mentioned
-    if bot.user not in message.mentions:
+                await message.channel.send(
+                    "Sir busy ga unaru 😴 Please wait!"
+                )
+
         await bot.process_commands(message)
         return
 
-    # Remove bot mention from message
+    # ==============================
+    # REMOVE BOT MENTION
+    # ==============================
+
     question = re.sub(
         rf"<@!?{bot.user.id}>",
         "",
         content
     ).strip()
 
+    question = re.sub(r"\s+", " ", question)
+
+    question_lower = question.lower().strip()
+
+    print(f"QUESTION: {question}")
+
+
     # ==============================
     # AFK ON
     # ==============================
 
-    if question.lower() in ["afk", "afk on"]:
+    if question_lower in ["afk", "afk on"]:
 
-        if message.author.id != YOUR_DISCORD_USER_ID:
+        if not is_owner(message.author):
+
             await message.channel.send(
-                "Only my creator can change AFK mode."
+                "Only my creator can change AFK mode. 👑"
             )
+
+            return
+
+        if is_afk:
+
+            await message.channel.send(
+                "Hanu Bot is already in AFK mode. 😴"
+            )
+
             return
 
         is_afk = True
@@ -153,32 +193,51 @@ async def on_message(message):
         )
 
         print("AFK ON")
+
         return
+
 
     # ==============================
     # AFK OFF
     # ==============================
 
-    if question.lower() in ["afk off", "afk_off"]:
+    if question_lower in ["afk off", "afk_off"]:
 
-        if message.author.id != YOUR_DISCORD_USER_ID:
+        if not is_owner(message.author):
+
             await message.channel.send(
-                "Only my creator can change AFK mode."
+                "Only my creator can change AFK mode. 👑"
             )
+
+            return
+
+        if not is_afk:
+
+            await message.channel.send(
+                "Hanu Bot is not in AFK mode."
+            )
+
             return
 
         is_afk = False
 
         await message.channel.send(
-            "Hanu Bot AFK mode deactivated. Welcome back! 👑"
+            "Hanu Bot AFK mode deactivated. "
+            "Welcome back! 👑"
         )
 
         print("AFK OFF")
+
         return
 
-    # Ignore other questions while AFK
+
+    # ==============================
+    # IGNORE QUESTIONS WHILE AFK
+    # ==============================
+
     if is_afk:
         return
+
 
     # ==============================
     # CREATOR IDENTITY
@@ -194,15 +253,23 @@ async def on_message(message):
 
         return
 
+
     # ==============================
-    # GEMINI AI
+    # EMPTY QUESTION
     # ==============================
 
     if not question:
+
         await message.channel.send(
             "Hello! Ask me anything. 🤖"
         )
+
         return
+
+
+    # ==============================
+    # GEMINI AI
+    # ==============================
 
     try:
 
@@ -210,7 +277,9 @@ async def on_message(message):
 
             response = await asyncio.to_thread(
                 client.models.generate_content,
+
                 model=GEMINI_MODEL,
+
                 contents=f"""
 You are Hanu Bot, a Discord AI assistant.
 
@@ -227,16 +296,21 @@ USER QUESTION:
         answer = response.text
 
         if not answer:
+
             await message.channel.send(
                 "Gemini returned an empty response."
             )
+
             return
+
+        # Discord message length limit
 
         for i in range(0, len(answer), 1900):
 
             await message.channel.send(
                 answer[i:i + 1900]
             )
+
 
     except Exception as e:
 
@@ -246,6 +320,7 @@ USER QUESTION:
             "Sorry! Gemini is having a problem. "
             "Please try again later."
         )
+
 
 # ==============================
 # RENDER SERVER
@@ -261,12 +336,16 @@ async def handle(request):
 async def run_server():
 
     app = web.Application()
+
     app.router.add_get("/", handle)
 
     runner = web.AppRunner(app)
+
     await runner.setup()
 
-    port = int(os.environ.get("PORT", 10000))
+    port = int(
+        os.environ.get("PORT", 10000)
+    )
 
     site = web.TCPSite(
         runner,
@@ -277,6 +356,7 @@ async def run_server():
     await site.start()
 
     print(f"Web server running on port {port}")
+
 
 # ==============================
 # START BOT
@@ -289,12 +369,15 @@ async def main():
     await run_server()
 
     try:
+
         await bot.start(DISCORD_TOKEN)
 
     finally:
+
         await bot.close()
 
 
 if __name__ == "__main__":
 
     asyncio.run(main())
+    
