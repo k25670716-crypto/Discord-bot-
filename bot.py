@@ -37,18 +37,6 @@ async def on_message(message):
         await message.channel.send("Sir busy ga unaru")
         return
 
-    @bot.command(name="ask")
-    async def ask(ctx, *, question: str):
-    try:
-        response = await client.models.generate_content(
-            model='gemini-1.5-flash',
-            contents=question
-        )
-        await ctx.send(response.text)
-    except Exception as e:
-        await ctx.send(f"Error calling Gemini: {e}")
-        
-
     await bot.process_commands(message)
 
 
@@ -56,23 +44,13 @@ async def on_message(message):
 async def afk(ctx):
     global is_afk
     is_afk = True
-    await ctx.send("AFK mode activated.")
-
+    await ctx.send("AFK mode activated."
 
 @bot.command(name="afk_off")
 async def afk_off(ctx):
     global is_afk
     is_afk = False
     await ctx.send("AFK mode deactivated.")
-
-
-@bot.command()
-async def ask(ctx, *, question):
-    response = await client.models.generate_content(
-        model='gemini-1.5-flash', contents=question
-    )
-
-    await ctx.send(response.text)
 
 
 # Webhooks కోసం (Render ప్లాట్‌ఫారమ్ కోసం తప్పనిసరి)
@@ -86,18 +64,8 @@ async def run_server():
     app.add_routes([web.get('/', handle)])
     runner = web.AppRunner(app)
     await runner.setup()
-    site = web.TCPSite(
-        runner, '0.0.0.0', int(os.environ.get("PORT", 10000))
-    )
+    site = web.TCPSite(runner, '0.0.0.0', int(os.environ.get("PORT", 10000)))
     await site.start()
 
 
-# Bot స్టార్ట్
-async def main():
-    await run_server()
-    async with bot:
-        await bot.start(os.environ["DISCORD_TOKEN"])
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+#—
