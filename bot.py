@@ -46,26 +46,26 @@ async def ask(ctx, *, question):
     
     async def on_message(message):
               async def on_message(message):
-             if message.author == bot.user:
+              if message.author == bot.user:
               return
 
-            global is_afk
-           if is_afk and any(m.name == 'viper061140' for m in message.mentions):
+              global is_afk
+              if is_afk and any(m.name == 'viper061140' for m in message.mentions):
 
-           await message.channel.send("Sir busy ga unaru")
-            return
+               await message.channel.send("Sir busy ga unaru")
+              return
 
-           if bot.user in message.mentions:
-            try:
-            response = await client.models.generate_content(
+              if bot.user in message.mentions:
+              try:
+               response = await client.models.generate_content(
                 model='gemini-1.5-flash',
                 contents=message.clean_content
-             )
-            await message.channel.send(response.text)
-            except Exception as e:
-            print(f"Error calling Gemini: {e}")
+                )
+               await message.channel.send(response.text)
+               except Exception as e:
+               print(f"Error calling Gemini: {e}")
 
-            await bot.process_commands(message)
+               await bot.process_commands(message)
 
       
 
