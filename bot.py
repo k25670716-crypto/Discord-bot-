@@ -25,16 +25,32 @@ client = Client(api_key=GEMINI_API_KEY)
 async def on_ready():
     print(f'Logged in as {bot.user}')
 
+
 @bot.event
 async def on_message(message):
     if message.author == bot.user:
         return
-        if bot.user.mentioned_in(message):
 
-        await message.channel.send(f'{message.author.mention} నేనున్నాను, చెప్పండి.')
-        
+    print("message received")
+    global is_afk
+    if is_afk and any(m.name == 'viper061140' for m in message.mentions):
+        await message.channel.send("Sir busy ga unaru")
+        return
+
+    if bot.user.mentioned_in(message):
+        try:
+            response = await client.models.generate_content(
+                model='gemini-1.5-flash', contents=message.clean_content
+            )
+            await message.channel.send(
+                f'{message.author.mention} {response.text}'
+            )
+        except Exception as e:
+            print(f"Error calling Gemini: {e}")
+
     await bot.process_commands(message)
-    
+
+
 @bot.command()
 async def afk(ctx):
     global is_afk
@@ -56,30 +72,6 @@ async def ask(ctx, *, question):
     )
 
     await ctx.send(response.text)
-
-
-@bot.event
-async def on_message(message):
-    if message.author == bot.user:
-        return
-    print("message received")
-    global is_afk
-    if is_afk and any(
-        m.name == 'viper061140' for m in message.mentions
-    ):
-        await message.channel.send("Sir busy ga unaru")
-        return
-
-    if bot.user in message.mentions:
-        try:
-            response = await client.models.generate_content(
-                model='gemini-1.5-flash', contents=message.clean_content
-            )
-            await message.channel.send(response.text)
-        except Exception as e:
-            print(f"Error calling Gemini: {e}")
-
-    await bot.process_commands(message)
 
 
 # Webhooks కోసం (Render ప్లాట్‌ఫారమ్ కోసం తప్పనిసరి)
