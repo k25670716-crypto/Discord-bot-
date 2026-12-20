@@ -44,7 +44,7 @@ async def on_message(message):
 async def afk(ctx):
     global is_afk
     is_afk = True
-    await ctx.send("AFK mode activated."
+    await ctx.send("AFK mode activated.")
 
 @bot.command(name="afk_off")
 async def afk_off(ctx):
