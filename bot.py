@@ -29,9 +29,9 @@ async def on_ready():
 async def on_message(message):
     if message.author == bot.user:
         return
-    if bot.user.mentioned_in(message):
+        if bot.user.mentioned_in(message):
 
-    await message.channel.send(f'{message.author.mention} నేనున్నాను, చెప్పండి.')
+        await message.channel.send(f'{message.author.mention} నేనున్నాను, చెప్పండి.')
         
     await bot.process_commands(message)
     
