@@ -20,7 +20,14 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 client = Client(api_key=GEMINI_API_KEY)
 
-
+@bot.command()
+async def ask(ctx, *, question):
+    response = client.models.generate_content(
+        model='gemini-1.5-flash',
+        contents=question
+    )
+    await ctx.send(response.text)
+    
 @bot.event
 async def on_ready():
     print(f'Logged in as {bot.user}')
