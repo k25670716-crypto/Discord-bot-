@@ -3,7 +3,7 @@ import os
 import discord
 from discord.ext import commands
 from google.genai import Client
-import aiohttp 
+import aiohttp
 from aiohttp import web
 
 # కాన్ఫిగరేషన్
@@ -25,49 +25,53 @@ client = Client(api_key=GEMINI_API_KEY)
 async def on_ready():
     print(f'Logged in as {bot.user}')
 
+
 @bot.command()
 async def afk(ctx):
     global is_afk
     is_afk = True
     await ctx.send("AFK mode activated.")
 
+
 @bot.command(name="afk_off")
 async def afk_off(ctx):
     global is_afk
     is_afk = False
     await ctx.send("AFK mode deactivated.")
+
+
 @bot.command()
-
 async def ask(ctx, *, question):
-
-    response = await client.models.generate_content(model='gemini-1.5-flash', contents=question)
+    response = await client.models.generate_content(
+        model='gemini-1.5-flash', contents=question
+    )
 
     await ctx.send(response.text)
-    
-    async def on_message(message):
-              async def on_message(message):
-              if message.author == bot.user:
-              return
 
-              global is_afk
-              if is_afk and any(m.name == 'viper061140' for m in message.mentions):
 
-               await message.channel.send("Sir busy ga unaru")
-              return
+@bot.event
+async def on_message(message):
+    if message.author == bot.user:
+        return
 
-              if bot.user in message.mentions:
-              try:
-               response = await client.models.generate_content(
-                model='gemini-1.5-flash',
-                contents=message.clean_content
-                )
-               await message.channel.send(response.text)
-               except Exception as e:
-               print(f"Error calling Gemini: {e}")
+    global is_afk
+    if is_afk and any(
+        m.name == 'viper061140' for m in message.mentions
+    ):
+        await message.channel.send("Sir busy ga unaru")
+        return
 
-               await bot.process_commands(message)
+    if bot.user in message.mentions:
+        try:
+            response = await client.models.generate_content(
+                model='gemini-1.5-flash', contents=message.clean_content
+            )
+            await message.channel.send(response.text)
+        except Exception as e:
+            print(f"Error calling Gemini: {e}")
 
-      
+    await bot.process_commands(message)
+
 
 # Webhooks కోసం (Render ప్లాట్‌ఫారమ్ కోసం తప్పనిసరి)
 @bot.event
@@ -80,7 +84,9 @@ async def run_server():
     app.add_routes([web.get('/', handle)])
     runner = web.AppRunner(app)
     await runner.setup()
-    site = web.TCPSite(runner, '0.0.0.0', int(os.environ.get("PORT", 10000)))
+    site = web.TCPSite(
+        runner, '0.0.0.0', int(os.environ.get("PORT", 10000))
+    )
     await site.start()
 
 
@@ -90,6 +96,6 @@ async def main():
     async with bot:
         await bot.start(os.environ["DISCORD_TOKEN"])
 
+
 if __name__ == "__main__":
     asyncio.run(main())
-    
