@@ -38,7 +38,7 @@ async def on_message(message):
         return
 
     @bot.command(name="ask")
-async def ask(ctx, *, question: str):
+    async def ask(ctx, *, question: str):
     try:
         response = await client.models.generate_content(
             model='gemini-1.5-flash',
