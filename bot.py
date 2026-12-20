@@ -25,7 +25,12 @@ client = Client(api_key=GEMINI_API_KEY)
 async def on_ready():
     print(f'Logged in as {bot.user}')
 
-
+@bot.event
+async def on_message(message):
+    if message.author == bot.user:
+        return
+    await bot.process_commands(message)
+    
 @bot.command()
 async def afk(ctx):
     global is_afk
