@@ -2,71 +2,66 @@ import asyncio
 import os
 import discord
 from discord.ext import commands
-from google.genai import Client
-import aiohttp 
+from google import genai
 from aiohttp import web
 
-# కాన్ఫిగరేషన్
+# Environment variables
+DISCORD_TOKEN = os.environ.get('DISCORD_TOKEN')
+GEMINI_KEY = os.environ.get('GEMINI_KEY')
+
+# Gemini setup
+client = genai.Client(api_key=GEMINI_KEY)
+
+# Intents setup
 intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
+
 bot = commands.Bot(command_prefix='!', intents=intents)
 
-# AFK స్టేటస్
 is_afk = False
 
-# Gemini సెటప్
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-
-client = Client(api_key=GEMINI_API_KEY)
-
+# Webhooks setup for Render platform
+async def handle(request):
+    return web.Response(text='Bot is running!')
 
 @bot.event
 async def on_ready():
-    print(f'Logged in as {bot.user}')
+    print(f'Logged in as {bot.user.name}')
 
-@bot.command()
-async def afk(ctx):
+@bot.event
+async def on_message(message):
     global is_afk
-    is_afk = True
-    await ctx.send("AFK mode activated.")
-
-@bot.command(name="afk_off")
-async def afk_off(ctx):
-    global is_afk
-    is_afk = False
-    await ctx.send("AFK mode deactivated.")
-@bot.command()
-
-async def ask(ctx, *, question):
-
-    response = await client.models.generate_content(model='gemini-1.5-flash', contents=question)
-
-    await ctx.send(response.text)
-    async def on_message(message):
-        if message.author == bot.user:
-       return
-
-    global is_afk
-    if is_afk and any(m.name == 'viper061140' for m in message.mentions):
-        await message.channel.send("Sir busy ga unaru")
+    
+    if message.author == bot.user:
         return
 
-    await bot.process_commands(message)
+    # Check for AFK
+    if is_afk and any(m.name == 'viper0611' for m in message.mentions):
+        await message.channel.send("Sir busy unnaru, taruvata message cheyandi.")
+        return
+
+    # Check if bot is mentioned
     if bot.user in message.mentions:
-        
-        response = await client.models.generate_content(
-        model='gemini-1.5-flash',
-        contents=message.clean_content
-    )
-        await message.channel.send(response.text)
+        try:
+            response = await client.models.generate_content(
+                model='gemini-1.5-flash',
+                contents=message.clean_content
+            )
+            await message.channel.send(response.text)
+        except Exception as e:
+            print(f"Error calling Gemini: {e}")
 
+    await bot.process_commands(message)
 
-# Webhooks కోసం (Render ప్లాట్‌ఫారమ్ కోసం తప్పనిసరి)
-@bot.event
-async def handle(request):
-    return web.Response(text="Bot is running")
-
+# Start web app for Render
+async def run_app():
+    app = web.Application()
+    app.router.add_get('/', handle)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, '0.0.0.0', 10000)
+    await site.start()
 
 async def run_server():
     app = web.Application()
