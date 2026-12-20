@@ -53,7 +53,7 @@ async def ask(ctx, *, question):
 async def on_message(message):
     if message.author == bot.user:
         return
-
+    print("message received")
     global is_afk
     if is_afk and any(
         m.name == 'viper061140' for m in message.mentions
