@@ -9,7 +9,7 @@ from aiohttp import web
 # కాన్ఫిగరేషన్
 intents = discord.Intents.default()
 intents.message_content = True
-intents.members = True
+
 bot = commands.Bot(command_prefix='!', intents=intents)
 
 # AFK స్టేటస్
