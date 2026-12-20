@@ -33,6 +33,7 @@ async def on_message(message):
 
     print("message received")
     global is_afk
+    
     if is_afk and any(m.name == 'viper061140' for m in message.mentions):
         await message.channel.send("Sir busy ga unaru")
         return
@@ -43,8 +44,10 @@ async def on_message(message):
 @bot.command()
 async def afk(ctx):
     global is_afk
+    
     is_afk = True
     await ctx.send("AFK mode activated.")
+
 
 @bot.command(name="afk_off")
 async def afk_off(ctx):
@@ -63,16 +66,5 @@ async def run_server():
     runner = web.AppRunner(app)
     await runner.setup()
     site = web.TCPSite(runner, '0.0.0.0', int(os.environ.get("PORT", 10000)))
-    await site.start()
-
-
-# Bot స్టార్ట్
-async def main():
-    await run_server()
-    async with bot:
-        await bot.start(os.environ["DISCORD_TOKEN"])
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    await site.start()—
     
