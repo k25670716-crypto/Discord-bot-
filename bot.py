@@ -54,13 +54,8 @@ async def afk_off(ctx):
 
 
 # Start web app for Render
-async def run_app():
-    app = web.Application()
-    app.router.add_get('/', handle)
-    runner = web.AppRunner(app)
-    await runner.setup()
-    site = web.TCPSite(runner, '0.0.0.0', 10000)
-    await site.start()
+async def handle(request):
+    return web.Response(text="Bot is running")
 
 async def run_server():
     app = web.Application()
@@ -77,5 +72,7 @@ async def main():
     async with bot:
         await bot.start(os.environ["DISCORD_TOKEN"])
 
+
 if __name__ == "__main__":
     asyncio.run(main())
+    
