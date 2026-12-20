@@ -55,7 +55,9 @@ async def afk_off(ctx):
     is_afk = False
     await ctx.send("AFK mode deactivated.")
 
-
+async def handle(request):
+    return web.Response(text="Bot is running")
+    
 
 # Start web app for Render
 async def run_app():
