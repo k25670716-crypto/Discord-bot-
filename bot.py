@@ -37,7 +37,7 @@ async def on_message(message):
         await message.channel.send("Sir busy ga unaru")
         return
 
-    if bot.user.mentioned_in(message):
+    if str(bot.user.id) in message.content:
         print("Mention detected")
         try:
             response = await client.models.generate_content(
