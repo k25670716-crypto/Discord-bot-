@@ -43,6 +43,7 @@ async def ask(ctx, *, question):
     response = await client.models.generate_content(model='gemini-1.5-flash', contents=question)
 
     await ctx.send(response.text)
+    
     async def on_message(message):
     if message.author == bot.user:
         return
@@ -53,6 +54,7 @@ async def ask(ctx, *, question):
         return
 
     await bot.process_commands(message)
+
     if bot.user in message.mentions:
         
         response = await client.models.generate_content(
