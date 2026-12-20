@@ -38,6 +38,7 @@ async def on_message(message):
         return
 
     if bot.user.mentioned_in(message):
+        print("Mention detected")
         try:
             response = await client.models.generate_content(
                 model='gemini-1.5-flash', contents=message.clean_content
