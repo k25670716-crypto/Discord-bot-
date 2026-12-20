@@ -19,7 +19,7 @@ is_afk = False
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 client = Client(api_key=GEMINI_API_KEY)
-
+print(f"ASK COMMAND CALLED: {question}")
 @bot.command()
 async def ask(ctx, *, question):
     response = client.models.generate_content(
