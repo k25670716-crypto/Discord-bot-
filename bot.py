@@ -53,11 +53,14 @@ async def afk_off(ctx):
     await ctx.send("AFK mode deactivated.")
 
 
-# Webhooks కోసం (Render ప్లాట్‌ఫారమ్ కోసం తప్పనిసరి)
-@bot.event
-async def handle(request):
-    return web.Response(text="Bot is running")
-
+# Start web app for Render
+async def run_app():
+    app = web.Application()
+    app.router.add_get('/', handle)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, '0.0.0.0', 10000)
+    await site.start()
 
 async def run_server():
     app = web.Application()
@@ -68,4 +71,11 @@ async def run_server():
     await site.start()
 
 
-#—
+# Bot స్టార్ట్
+async def main():
+    await run_server()
+    async with bot:
+        await bot.start(os.environ["DISCORD_TOKEN"])
+
+if __name__ == "__main__":
+    asyncio.run(main())
