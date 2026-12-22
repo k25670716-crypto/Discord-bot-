@@ -1,4 +1,3 @@
-
 import asyncio
 import logging
 import shlex
@@ -161,11 +160,11 @@ class MusicPlayer(commands.Cog):
                     for key, value in headers.items()
                 )
 
+                # reconnect_at_eof తీసివేయబడింది.
                 before_args = [
                     "-nostdin",
                     "-reconnect", "1",
                     "-reconnect_streamed", "1",
-                    "-reconnect_at_eof", "1",
                     "-reconnect_delay_max", "5",
                     "-rw_timeout", "15000000",
                 ]
@@ -220,7 +219,10 @@ class MusicPlayer(commands.Cog):
 
             except Exception:
                 self.now_playing.pop(gid, None)
-                log.exception("Playback start failed for %s", track.get("title"))
+                log.exception(
+                    "Playback start failed for %s",
+                    track.get("title"),
+                )
 
                 if self.queues[gid]:
                     asyncio.create_task(self.play_next(gid))
@@ -394,4 +396,3 @@ class MusicPlayer(commands.Cog):
 
 async def setup(bot):
     await bot.add_cog(MusicPlayer(bot))
-    
