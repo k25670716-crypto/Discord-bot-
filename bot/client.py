@@ -15,7 +15,7 @@ class HanuBot(commands.Bot):
         self.voice_text_channels = {}
 
     async def setup_hook(self):
-        for ext in ("cogs.afk","cogs.slash","cogs.ai","cogs.security","cogs.music","cogs.voice_assistant","cogs.community","cogs.games"):
+        for ext in ("cogs.afk","cogs.slash","cogs.ai","cogs.security","cogs.audio_test","cogs.music","cogs.voice_assistant","cogs.community","cogs.games"):
             try:
                 await self.load_extension(ext)
                 log.info("Loaded extension: %s", ext)
