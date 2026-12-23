@@ -856,6 +856,8 @@ class MusicPlayer(commands.Cog):
                     log.info("Audio test playback ended")
 
             log.info("VOICE MODE: %s", getattr(vc, "mode", "UNKNOWN"))
+            await asyncio.sleep(5)
+            log.info("DAVE AFTER WAIT: %s", getattr(vc._connection, "can_encrypt", "UNKNOWN"))
             log.info("DAVE VERSION: %s", getattr(vc._connection, "dave_protocol_version", "UNKNOWN"))
             log.info("DAVE READY: %s", getattr(vc._connection, "can_encrypt", "UNKNOWN"))
             log.info("PACKET TEST BEFORE: %s", vc.sequence)
