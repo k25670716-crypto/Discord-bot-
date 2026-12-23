@@ -856,7 +856,7 @@ class MusicPlayer(commands.Cog):
                     log.info("Audio test playback ended")
 
             vc.play(source, after=after)
-
+            log.info("VOICE DEBUG: Opus after play: %s", discord.opus.is_loaded())
             await interaction.followup.send(
                 "🔊 5 seconds audio test started."
             )
