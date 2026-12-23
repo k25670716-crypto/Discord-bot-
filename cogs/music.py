@@ -797,7 +797,8 @@ class MusicPlayer(commands.Cog):
 
         self.shuffle_tracks(interaction.guild_id)
 
-                await interaction.response.send_message(
+        
+        await interaction.response.send_message(
             "🔀 Queue Shuffle చేశాను."
         )
 
