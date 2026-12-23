@@ -856,6 +856,8 @@ class MusicPlayer(commands.Cog):
                     log.info("Audio test playback ended")
 
             log.info("VOICE MODE: %s", getattr(vc, "mode", "UNKNOWN"))
+            log.info("DISCORD VERSION: %s", __import__("importlib.metadata", fromlist=["version"]).version("discord.py"))
+            log.info("DAVEY VERSION: %s", __import__("importlib.metadata", fromlist=["version"]).version("davey"))
             await asyncio.sleep(5)
             log.info("DAVE AFTER WAIT: %s", getattr(vc._connection, "can_encrypt", "UNKNOWN"))
             log.info("DAVE VERSION: %s", getattr(vc._connection, "dave_protocol_version", "UNKNOWN"))
