@@ -23,7 +23,7 @@ YDL = {
     "retries": 3,
     "extractor_retries": 3,
 }
-FFMPEG_OPTIONS = "-vn -loglevel warning -bufsize 512k"
+FFMPEG_OPTIONS = "-vn -loglevel info -bufsize 512k"
 
 
 class PlayerControls(discord.ui.View):
