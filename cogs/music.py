@@ -856,7 +856,10 @@ class MusicPlayer(commands.Cog):
                     log.info("Audio test playback ended")
 
             log.info("VOICE MODE: %s", getattr(vc, "mode", "UNKNOWN"))
+            log.info("PACKET TEST BEFORE: %s", vc.sequence)
             vc.play(source, after=after)
+            await asyncio.sleep(2)
+            log.info("PACKET TEST AFTER: %s", vc.sequence)
             log.info("VOICE DEBUG: Opus after play: %s", discord.opus.is_loaded())
             await interaction.followup.send(
                 "🔊 5 seconds audio test started."
