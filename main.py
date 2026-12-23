@@ -28,6 +28,19 @@ async def main() -> None:
         if not bot.is_closed():
             await bot.close()
 
+import discord
+import importlib.metadata as metadata
+
+print("VOICE DEBUG: Discord version:", discord.__version__, flush=True)
+
+for package in ("PyNaCl", "davey"):
+    try:
+        print("VOICE DEBUG:", package, metadata.version(package), flush=True)
+    except metadata.PackageNotFoundError:
+        print("VOICE DEBUG:", package, "NOT INSTALLED", flush=True)
+
+print("VOICE DEBUG: Opus loaded:", discord.opus.is_loaded(), flush=True)
+
 
 if __name__ == "__main__":
     asyncio.run(main())
