@@ -815,6 +815,70 @@ class MusicPlayer(commands.Cog):
         )
 
 
+
+    @app_commands.command(
+        name="audiotest",
+        description="Test Discord voice audio"
+    )
+    @app_commands.guild_only()
+    async def audiotest(self, interaction):
+        await interaction.response.defer(
+            thinking=True
+        )
+
+        audio = None
+
+        try:
+            await self.ensure_voice(interaction.user)
+            vc = interaction.guild.voice_client
+
+            if not vc or not vc.is_connected():
+                raise RuntimeError("Voice not connected")
+
+            if vc.is_playing() or vc.is_paused():
+                await interaction.followup.send(
+                    "ముందుగా /stop ఉపయోగించండి."
+                )
+                return
+
+            audio = discord.FFmpegPCMAudio(
+                "sine=frequency=440:sample_rate=48000:duration=5",
+                before_options="-nostdin -f lavfi",
+                options="-vn -loglevel info"
+            )
+
+            source = discord.PCMVolumeTransformer(
+                audio,
+                volume=0.3
+            )
+
+            def after(error):
+                if error:
+                    log.error("Audio test failed: %s", error)
+                else:
+                    log.info("Audio test playback ended")
+
+            vc.play(source, after=after)
+
+            await interaction.followup.send(
+                "🔊 5 seconds audio test started."
+            )
+
+        except Exception:
+            if audio and not (
+                interaction.guild.voice_client
+                and interaction.guild.voice_client.is_playing()
+            ):
+                audio.cleanup()
+
+            log.exception("Audio test failed")
+
+            await interaction.followup.send(
+                "❌ Audio test failed. Check Render logs."
+            )
+
+
 async def setup(bot):
     await bot.add_cog(MusicPlayer(bot))
+
     
