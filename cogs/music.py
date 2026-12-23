@@ -797,8 +797,7 @@ class MusicPlayer(commands.Cog):
 
         self.shuffle_tracks(interaction.guild_id)
 
-        
-        await interaction.response.send_message(
+                await interaction.response.send_message(
             "🔀 Queue Shuffle చేశాను."
         )
 
@@ -813,8 +812,6 @@ class MusicPlayer(commands.Cog):
             f"🔁 Loop {'On' if self.looping[gid] else 'Off'}",
             ephemeral=True
         )
-
-
 
     @app_commands.command(
         name="audiotest",
@@ -841,7 +838,7 @@ class MusicPlayer(commands.Cog):
                 )
                 return
 
-              audio = discord.FFmpegOpusAudio(
+            audio = discord.FFmpegOpusAudio(
                 "sine=frequency=440:sample_rate=48000:duration=5",
                 before_options="-nostdin -f lavfi",
                 options="-vn -af volume=0.3 -loglevel info",
@@ -850,7 +847,6 @@ class MusicPlayer(commands.Cog):
             )
 
             source = audio
-            
 
             def after(error):
                 if error:
@@ -880,5 +876,3 @@ class MusicPlayer(commands.Cog):
 
 async def setup(bot):
     await bot.add_cog(MusicPlayer(bot))
-
-    
