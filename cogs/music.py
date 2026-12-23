@@ -130,7 +130,7 @@ class MusicPlayer(commands.Cog):
                     return normalize(ydl.extract_info(query, download=False))
 
             errors = []
-            for prefix in ("ytsearch1:", "scsearch1:"):
+            for prefix in ("scsearch1:",):
                 try:
                     with yt_dlp.YoutubeDL(YDL) as ydl:
                         return normalize(ydl.extract_info(prefix + query, download=False))
