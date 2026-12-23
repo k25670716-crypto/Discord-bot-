@@ -797,4 +797,24 @@ class MusicPlayer(commands.Cog):
 
         self.shuffle_tracks(interaction.guild_id)
 
-        await interact
+        
+        await interaction.response.send_message(
+            "🔀 Queue Shuffle చేశాను."
+        )
+
+    @app_commands.command(
+        name="loop",
+        description="Toggle current queue loop"
+    )
+    async def slash_loop(self, interaction):
+        gid = interaction.guild_id
+        self.looping[gid] = not self.looping[gid]
+        await interaction.response.send_message(
+            f"🔁 Loop {'On' if self.looping[gid] else 'Off'}",
+            ephemeral=True
+        )
+
+
+async def setup(bot):
+    await bot.add_cog(MusicPlayer(bot))
+    
