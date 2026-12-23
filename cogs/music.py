@@ -839,12 +839,12 @@ class MusicPlayer(commands.Cog):
                 )
                 return
 
-            audio = discord.FFmpegOpusAudio(
+                      
+            audio = discord.FFmpegPCMAudio(
                 "sine=frequency=440:sample_rate=48000:duration=5",
                 before_options="-nostdin -f lavfi",
-                options="-vn -af volume=0.3 -loglevel info",
-                codec="libopus",
-                bitrate=128
+                options="-vn -af volume=0.3 -loglevel info"
+            )
             )
 
             source = audio
