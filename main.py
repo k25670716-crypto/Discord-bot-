@@ -10,6 +10,7 @@ logging.basicConfig(
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
 )
 log = logging.getLogger("hanubot")
+logging.getLogger("discord.voice_state").setLevel(logging.DEBUG)
 
 
 async def main() -> None:
